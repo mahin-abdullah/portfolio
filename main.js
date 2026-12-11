@@ -38,8 +38,6 @@ var SEQ = [
       var d = el.dataset;
       return { el: el, c: d.c === '1', x: +d.x, y: +d.y, px: +d.px, py: +d.py, w: +d.w, h: +d.h, cx: 0, cy: 0 };
     });
-    svg.addEventListener('mouseenter', function () { o.hover = true; });
-    svg.addEventListener('mouseleave', function () { o.hover = false; });
     return o;
   });
   function measure() {
