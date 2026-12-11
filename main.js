@@ -30,6 +30,54 @@ var SEQ = [
   }
   cycle();
 
+  /* Interests: specific interests orbit each nucleus clockwise, labels stay upright */
+  var SPEED = 3; /* degrees per second: one turn every two minutes */
+  var orbits = [].map.call(document.querySelectorAll('svg[data-orbit]'), function (svg) {
+    var o = { g: svg.querySelector('.orb'), hover: false, labs: [] };
+    o.labs = [].map.call(svg.querySelectorAll('.lab'), function (el) {
+      var d = el.dataset;
+      return { el: el, c: d.c === '1', x: +d.x, y: +d.y, px: +d.px, py: +d.py, w: +d.w, h: +d.h, cx: 0, cy: 0 };
+    });
+    svg.addEventListener('mouseenter', function () { o.hover = true; });
+    svg.addEventListener('mouseleave', function () { o.hover = false; });
+    return o;
+  });
+  function measure() {
+    orbits.forEach(function (o) {
+      o.labs.forEach(function (l) {
+        try {
+          var b = l.el.querySelector('text').getBBox();
+          if (b.width) { l.w = b.width; l.h = b.height; l.cx = b.x + b.width / 2; l.cy = b.y + b.height / 2; }
+        } catch (e) {}
+      });
+    });
+  }
+  function place(o, deg) {
+    var r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    o.g.setAttribute('transform', 'rotate(' + deg.toFixed(3) + ')');
+    o.labs.forEach(function (l) {
+      var nx = l.x * c - l.y * s, ny = l.x * s + l.y * c;
+      var qx = l.px * c - l.py * s, qy = l.px * s + l.py * c;
+      var ux = nx - qx, uy = ny - qy, L = Math.hypot(ux, uy) || 1;
+      ux /= L; uy /= L;
+      var dd = l.c ? 0 : 14 + Math.abs(ux) * l.w / 2 + Math.abs(uy) * l.h / 2;
+      l.el.setAttribute('transform', 'translate(' + (nx + ux * dd - l.cx).toFixed(1) + ' ' + (ny + uy * dd - l.cy).toFixed(1) + ')');
+    });
+  }
+  orbits.forEach(function (o) { o.deg = 0; });
+  var orbitVisible = false, orbitStarted = false, orbitRaf = 0, lastT = 0;
+  function spin(t) {
+    var dt = lastT ? Math.min((t - lastT) / 1000, 0.1) : 0;
+    lastT = t;
+    orbits.forEach(function (o) {
+      if (!o.hover) { o.deg = (o.deg + SPEED * dt) % 360; place(o, o.deg); }
+    });
+    orbitRaf = orbitVisible ? requestAnimationFrame(spin) : 0;
+    if (!orbitRaf) lastT = 0;
+  }
+  function relayout() { measure(); orbits.forEach(function (o) { place(o, o.deg); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout); else relayout();
+
   /* Interests: draw the branches when the section scrolls into view */
   var tree = document.getElementById('tree');
   if (reduce || !('IntersectionObserver' in window)) {
@@ -37,9 +85,14 @@ var SEQ = [
   } else {
     var tio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { tree.classList.add('on'); tio.disconnect(); }
+        if (en.isIntersecting && !tree.classList.contains('on')) {
+          tree.classList.add('on');
+          setTimeout(function () { orbitStarted = true; if (orbitVisible && !orbitRaf) orbitRaf = requestAnimationFrame(spin); }, 2500);
+        }
+        orbitVisible = en.isIntersecting;
+        if (orbitVisible && orbitStarted && !orbitRaf) orbitRaf = requestAnimationFrame(spin);
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0 });
     tio.observe(tree);
   }
 
