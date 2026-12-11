@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>PGAS poster quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful but academic
+   IDEA a chocolate bar that fills square by square as you answer correctly
+   PICTURE the bar of five squares under the heading, live score
+   COLOUR KU Leuven blue #00407A ground band, light blue #52BDEC accent, white cards, cocoa brown for the bar
+   TYPE Newsreader 600 display + PT Sans text (same as the poster)
+   LAYOUT one centred column (max 640px): band with heading, bar and paper link; question cards below; result card at end */
+:root{color-scheme:light dark;--bg:#f3f7fa;--card:#ffffff;--ink:#0b1f33;--muted:#4a5a6a;--rule:#d5dee7;--ku:#00407A;--sky:#52BDEC;--ok:#1d7a4d;--okbg:#e6f4ec;--no:#b3261e;--nobg:#fbebea;--choc:#5a3220;--chocl:#7a4a30}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1621;--card:#15212e;--ink:#e8eff5;--muted:#a7b6c4;--rule:#2a3a4b;--ok:#5fd39a;--okbg:#173528;--no:#ff8a80;--nobg:#3a1c1b}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'PT Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--ku);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(32px,8vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.sub{margin:0 0 18px;color:#dceef9;font-size:17px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;background:#2b170e;border-radius:8px;max-width:420px}
+.sq{aspect-ratio:1.25;border-radius:4px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.28);transition:background .3s}
+.sq.on{border:0;background:linear-gradient(145deg,var(--chocl),var(--choc));box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.12)}
+.sq.miss{border-color:rgba(255,120,110,.6)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:16px}
+.score{font-weight:700;white-space:nowrap}
+a.paper{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:4px}
+main{padding-block:22px 40px}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px;margin-bottom:16px}
+.qn{font-size:15px;font-weight:700;color:var(--sky)}
+.q h2{font-size:19px;line-height:1.35;margin:4px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:2px solid var(--rule);border-radius:8px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.opt:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.opt b{flex:0 0 auto;color:var(--muted)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.why{margin:12px 0 0;font-size:16px;color:var(--muted)}
+.why strong{color:var(--ink)}
+.result{border-radius:10px;padding:22px;background:var(--ku);color:#fff}
+.result h2{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;margin:0 0 8px}
+.result p{margin:0 0 14px;color:#dceef9}
+.btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:8px;padding:12px 18px;min-height:48px;background:var(--sky);color:#06233d;cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+@media (prefers-reduced-motion:reduce){.sq{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>Five quick questions. Get all five right, win a prize.</h1>
+<p class="sub">Every answer is on our poster. We digitalised this quiz all the way, unlike the cases we studied.</p>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="meta"><span class="score" id="score">0 of 5 answered</span></div>
+</div>
+</header>
+
+<main class="wrap">
+<div id="qs"></div>
+<div id="result" hidden></div>
+<p class="note">PGAS poster · KU Leuven. Nothing you tap here is saved or sent anywhere.</p>
+</main>
+
+<script>
+{
+const Q=[
+ {q:'Above which EGDI value is e-government expected to curb corruption?',o:['0.25','0.39','0.50','0.75'],a:1,w:'Castro & Lopes (2023) found the anti-corruption effect appears above an EGDI of 0.39. All three countries passed it by 2020.'},
+ {q:'EGDI rose in all three countries between 2014 and 2024. What happened to their CPI scores?',o:['They rose sharply','They stayed flat or dropped slightly','They doubled','Transparency International gave up and stopped measuring'],a:1,w:'CPI was unchanged in India and about two points lower in Bangladesh and Pakistan, with overlapping intervals.'},
+ {q:'Bangladesh’s CPI score went from 25 in 2014 to 23 in 2024. What does that mean?',o:['It became less corrupt, because a lower score wins, like in golf','It was perceived as slightly more corrupt','It lost two points for bad handwriting on land forms','Transparency International ran out of ink'],a:1,w:'On the CPI, higher means cleaner. Going from 25 to 23 means slightly worse perceptions.'},
+ {q:'How many documents did the study analyse?',o:['18','32','77','6'],a:1,w:'32 documents. 18 is the number of country-years, 77 the coded entries and 6 the service workflows.'},
+ {q:'Did the coded documents link digital records to a corruption investigation or sanction?',o:['Yes, in all three countries','Only in Bangladesh','Only in India','No, in none'],a:3,w:'Records flagged delays and audit gaps, but no coded document linked them to an investigation or sanction.'}
+];
+const L='ABCD';
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let items,state;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function start(){
+ items=Q.map(x=>({...x,order:shuffle([0,1,2,3])}));
+ state=items.map(()=>null);
+ render();
+}
+function render(){
+ document.getElementById('qs').innerHTML=items.map((x,i)=>{
+  const done=state[i]!==null;
+  return `<section class="q" aria-labelledby="q${i}"><div class="qn">Question ${i+1} of 5</div><h2 id="q${i}">${esc(x.q)}</h2><div class="opts">${x.order.map((k,p)=>{
+   let c='';if(done){if(k===x.a)c=' right';else if(k===state[i])c=' wrong'}
+   return `<button class="opt${c}" data-i="${i}" data-k="${k}" ${done?'disabled':''}><b>${L[p]}</b><span>${esc(x.o[k])}</span></button>`}).join('')}</div>${done?`<p class="why"><strong>${state[i]===x.a?'Correct.':'Not quite.'}</strong> ${esc(x.w)}</p>`:''}</section>`}).join('');
+ const answered=state.filter(v=>v!==null).length,right=state.filter((v,i)=>v===items[i].a).length;
+ document.getElementById('bar').innerHTML=state.map((v,i)=>`<div class="sq${v===null?'':v===items[i].a?' on':' miss'}"></div>`).join('');
+ document.getElementById('score').textContent=answered<5?`${answered} of 5 answered · ${right} right`:`${right} of 5 right`;
+ const r=document.getElementById('result');
+ if(answered===5){
+  r.hidden=false;
+  r.innerHTML=right===5
+   ?`<div class="result"><h2>Five out of five!</h2><p>Show this screen at our poster to claim your prize.</p></div>`
+   :`<div class="result"><h2>${right} out of 5</h2><p>So close. Unlike a land record, you can try again without anyone’s approval.</p><button class="btn" id="again">Try again</button></div>`;
+  const b=document.getElementById('again');if(b)b.onclick=()=>{start();window.scrollTo({top:0,behavior:'smooth'})};
+ }else{r.hidden=true;r.innerHTML=''}
+}
+document.getElementById('qs').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;
+ state[+b.dataset.i]=+b.dataset.k;render();
+ if(state.every(v=>v!==null))document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+});
+start();
+}
+</script>
+</body>
+</html>
