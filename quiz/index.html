@@ -59,7 +59,7 @@ main{padding-block:22px 40px}
 <h1>Five quick questions. Get all five right, win a prize.</h1>
 <p class="sub">Every answer is on our poster. We digitalised this quiz all the way, unlike the cases we studied.</p>
 <div class="bar" id="bar" aria-hidden="true"></div>
-<div class="meta"><span class="score" id="score">0 of 5 answered</span></div>
+<div class="meta"><span class="score" id="score">0 of 5 answered</span><span style="color:#dceef9">One attempt per person. Answers lock when tapped.</span></div>
 </div>
 </header>
 
@@ -82,9 +82,16 @@ const L='ABCD';
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let items,state;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='pgas-quiz-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({orders:items.map(x=>x.order),state}))}catch(e){}};
 function start(){
- items=Q.map(x=>({...x,order:shuffle([0,1,2,3])}));
- state=items.map(()=>null);
+ const saved=load();
+ if(saved&&Array.isArray(saved.orders)&&saved.orders.length===Q.length&&Array.isArray(saved.state)){
+  items=Q.map((x,i)=>({...x,order:saved.orders[i]}));state=saved.state;
+ }else{
+  items=Q.map(x=>({...x,order:shuffle([0,1,2,3])}));state=items.map(()=>null);save();
+ }
  render();
 }
 function render(){
@@ -101,13 +108,12 @@ function render(){
   r.hidden=false;
   r.innerHTML=right===5
    ?`<div class="result"><h2>Five out of five!</h2><p>Show this screen at our poster to claim your prize.</p></div>`
-   :`<div class="result"><h2>${right} out of 5</h2><p>So close. Unlike a land record, you can try again without anyone’s approval.</p><button class="btn" id="again">Try again</button></div>`;
-  const b=document.getElementById('again');if(b)b.onclick=()=>{start();window.scrollTo({top:0,behavior:'smooth'})};
- }else{r.hidden=true;r.innerHTML=''}
+   :`<div class="result"><h2>${right} out of 5</h2><p>Thanks for playing! One attempt per person, so no retries: unlike a land record, this decision is final. Come and chat with us at the poster.</p></div>`;
+  }else{r.hidden=true;r.innerHTML=''}
 }
 document.getElementById('qs').addEventListener('click',e=>{
  const b=e.target.closest('.opt');if(!b||b.disabled)return;
- state[+b.dataset.i]=+b.dataset.k;render();
+ state[+b.dataset.i]=+b.dataset.k;save();render();
  if(state.every(v=>v!==null))document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
 });
 start();
