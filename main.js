@@ -94,7 +94,7 @@ var SEQ = [
     tio.observe(tree);
   }
 
-  /* Globe: dotted land, Dhaka to Leuven arc; pauses when off-screen */
+  /* Globe: dotted land, Dhaka to Leuven, Münster and Tallinn route; pauses when off-screen */
   var LAND = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj/z////3EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/++f///wcAAPADgAEAAOADAAAAAAAAAAAAAAAg3N4f/v///wcAAB8AAAAAAAA4AAAAAAAAAAAAAAADAOAH/P///wcAAA4AAAAAAAAwAAAAAAAAAAAAAAC8cQwBAP///wcAAAAAAIAHAMD/DwDwAAAAAAAAAOAAAAAAAPz//wMAAAAAAGAAAPz/AQAAAAAAAAAAAOBdc/MDAPj//wEAAAAAABjAwP///z9gAAAAA4AAAED8A/P/AOD//wEAAAAAADjg/v///z//HwCAAPj/A0/8X4PwB/D//wAAAOA/AADh/v///////wM+A/7///8Pw56BB+D/DwAAAPz/Y+zf/f//////////N/D///////+Bf/D/AQAAAP7/x////v//////////GP7//////7/wJ+AfAH4AAD9++P//////////////AOD//////88GH8AfAAwAwJ////////////////9/APz//////wNxDIAPAAAA8M///////////////98/APzf/////wHwAwAGAAAA+M///////////////+ADAPAB+P///wHwMwAAAAAA8A//////////////ZBgAAIACgP///wPgfwAAAAAQAAf///////////8fAA4AACAAAP///z/gfwAAAAAwYMf///////////8PAB8AAAQAAP7////5/wMAAABoQOj///////////8DAA8AAAAAgPz////5/wcAAADs+P////////////9/AAcAAAAAAPj////7/wMAAADg+f////////////9/AAEAAAAAAPj/////zwAAAAAw/v////////////+/AAAAAAAAAPD/////Gw4AAACg//////////////8fAAAAAAAAAOD/////HxAAAADA//////////////8fAAAAAAAAAOD//////wAAAACA//9P/vj///////8PAAAAAAAAAOD/////EwAAAACA//wHfPz////////HAAAAAAAAAOD/////AQAAAAD8g/EH8Pj////////gAAAAAAAAAOD/////AAAAAAD8Aebn+fH//////z8AAAAAAAAAAOD///9/AAAAAAD8AGT8//H//////xpgAAAAAAAAAMD///8/AAAAAAD8AMT8//H/////fzggAAAAAAAAAID///8fAAAAAABwdAD8/////////zE4AAAAAAAAAID///8fAAAAAACwfwBD/////////zA/AAAAAAAAAAD+//8PAAAAAAD4fwAA/////////wAHAAAAAAAAAAD8//8DAAAAAAD8/2OA/////////4EAAAAAAAAAAADo//8DAAAAAAD8/+///////////wEAAAAAAAAAAADo/wkCAAAAAAD+//////z//////wEAAAAAAAAAAADYfwACAAAAAID///8///n//////wEAAAAAAAAAAACgfwAWAAAAAMD///9//+H//////wAAAAAAAAAAAAAgfwAAAAAAAMD///9//jPg////fwAAAAAAAAAAAAAAfgAAAAAAAOD//////H/A////PwEAAAAAAAAAAAAAfAAIAAAAAOD//////f/A/+f/BwAAAAAAAAAAAAAAfDBwAAAAAOD/////+X8A/sN/AAAAAAAAAAAAAAAA+DgAAwAAAOD/////+T8A/oB/AwAAAAAAAAAAAAAA4B8AAAAAAOD/////8x8AfoB/AAMAAAAAAAAAAAAAgPwAAAAAAOD/////8wcAPoD+AAEAAAAAAAAAAAAAAPgBAAAAAOD/////7wEAHAD+AQEAAAAAAAAAAAAAAMAAAAAAAOD/////PwAAHAD8AQQAAAAAAAAAAAAAAICAAgAAAMD/////HwMAGADgAAoAAAAAAAAAAAAAAADBfgAAAID//////wMAGABAAAAAAAAAAAAAAAAAAADy/wAAAID//////wEAIAAGAAwAAAAAAAAAAAAAAADw/wEAAAD//////wEAIAAIAAgAAAAAAAAAAAAAAADw/x8AAAD8+P///wAAAAAZYAAAAAAAAAAAAAAAAADg/z8AAAAAwP///wAAAAAbMAAAAAAAAAAAAAAAAADw/z8AAAAAwP//fwAAAAAWfAAAAAAAAAAAAAAAAAD4/38AAAAAwP//HwAAAAAcficAAAAAAAAAAAAAAAD8//8BAAAAwP//DwAAAAAYPiABAAAAAAAAAAAAAAD8//8DAAAAwP//BwAAAAA4vgEaAAAAAAAAAAAAAAD8//8/AAAAgP//BwAAAABwEBL+AAAAAAAAAAAAAAD8////AAAAAP//AwAAAABgAADwAQAAAAAAAAAAAAD8////AQAAAP//AwAAAADABADyAwEAAAAAAAAAAAD4////AQAAAP7/AwAAAAAAHADwBgQAAAAAAAAAAADw////AAAAAP7/BwAAAAAAAAQADAAAAAAAAAAAAADw//9/AAAAAP7/BwAAAAAAAAAAAAAAAAAAAAAAAADg//9/AAAAAP7/BwAAAAAAAICHAAAAAAAAAAAAAADg//8/AAAAAP//BwEAAAAAANDHAAAAAAAAAAAAAADA//8/AAAAAP//hwMAAAAAAPjHAQAAAAAAAAAAAAAA//8/AAAAAP//4QEAAAAAAPzfAQAAAAAAAAAAAAAA/v8/AAAAAP//4AEAAAAAAP7/AwAAAAAAAAAAAAAA/v8fAAAAAP5/wAAAAAAAgP//ByAAAAAAAAAAAAAA/v8fAAAAAP7/4AAAAAAA4P//D0AAAAAAAAAAAAAA/v8HAAAAAPz/4AAAAAAA8P//HwAAAAAAAAAAAAAA/v8AAAAAAPx/YAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/38AAAAAAPgfAAAAAAAA4P//PwAAAAAAAAAAAAAA/z8AAAAAAPAPAAAAAAAA4P//PwAAAAAAAAAAAAAA/x8AAAAAAPAHAAAAAAAA4B/+PwAAAAAAAAAAAAAA/w8AAAAAAPABAAAAAAAA4Af0HwAAAAAAAAAAAAAA/wMAAAAAAAAAAAAAAAAAAADwDwAIAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAADgDwAQAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAADAAgBwAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABgAQAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABgAMAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAgwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAADwAAAR4Pv4HAAAAAAAAAAAAAAAACAAAAAAAAAAA4P8/4P//////BwAAAAAAAAAAAAAAPwAAAAAAAADg//8//P///////wMAAAAAAAAAAACAewAAAADI/v////8///////////8BAAAAAAAAABAAeAAAAID///////////////////8DAAAAAAAe4P//fwAAAMD//////////////////38AAADA////////BwAAAPz//////////////////x8AAEDz//////8/AAAA8P///////////////////x8AABj///////8PAIAH/////////////////////38AAADA//////8/gPAD4P///////////////////wcAAAD+////////P4Dx/////////////////////w8AAAD8//////////////////////////////////8A/wMA/v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
   var self = { canvas: document.getElementById('globe'), raf: 0, visible: true, frame: null };
   function start() {
@@ -107,14 +107,19 @@ var SEQ = [
       }
     }
     var dhaka = [90.41 * D, 23.81 * D], leuven = [4.70 * D, 50.88 * D];
+    var munster = [7.63 * D, 51.96 * D], tallinn = [24.75 * D, 59.44 * D];
     function vec(p) { return [Math.cos(p[1]) * Math.cos(p[0]), Math.cos(p[1]) * Math.sin(p[0]), Math.sin(p[1])]; }
-    var a = vec(dhaka), b = vec(leuven);
-    var om = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
-    function slerp(t) {
-      var s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om);
-      var x = s1 * a[0] + s2 * b[0], y = s1 * a[1] + s2 * b[1], z = s1 * a[2] + s2 * b[2];
-      return [Math.atan2(y, x), Math.asin(z)];
+    /* Route Dhaka -> Leuven -> Munster -> Tallinn; dur = seconds the arrow spends on each leg */
+    function leg(p, q, dur) {
+      var a = vec(p), b = vec(q), om = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+      return { dur: dur, lift: Math.min(0.14, om * 0.12), at: function (t) {
+        var s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om);
+        var x = s1 * a[0] + s2 * b[0], y = s1 * a[1] + s2 * b[1], z = s1 * a[2] + s2 * b[2];
+        return [Math.atan2(y, x), Math.asin(z)];
+      } };
     }
+    var legs = [leg(dhaka, leuven, 2.4), leg(leuven, munster, 0.9), leg(munster, tallinn, 1.6)];
+    var ROUTE = 2.4 + 0.9 + 1.6, CYCLE = 9;
     var t0 = performance.now();
     function frame(now) {
       var c = self.canvas;
@@ -142,18 +147,27 @@ var SEQ = [
         ctx.fillRect(q.x - ds / 2, q.y - ds / 2, ds, ds);
       }
       ctx.globalAlpha = 1;
-      var cyc = 6000, ph = reduce ? 1 : Math.min(1, (t % cyc) / 2400);
-      var e = 1 - Math.pow(1 - ph, 3), steps = 64, last = null, prev = null;
-      ctx.strokeStyle = '#006A4E'; ctx.lineWidth = 2.6 * dpr; ctx.lineCap = 'round';
-      ctx.beginPath();
-      for (var s = 0; s <= steps; s++) {
-        var u = (s / steps) * e;
-        var q2 = proj(slerp(u), 0.14 * Math.sin(Math.PI * u));
-        if (s === 0) ctx.moveTo(q2.x, q2.y); else ctx.lineTo(q2.x, q2.y);
-        prev = last; last = q2;
+      /* how far along the route the arrow is, in seconds, with a gentle ease on each leg */
+      var el = reduce ? ROUTE : Math.min(ROUTE, (t / 1000) % CYCLE);
+      ctx.strokeStyle = '#006A4E'; ctx.lineWidth = 2.6 * dpr; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      var last = null, prev = null, acc = 0;
+      for (var g = 0; g < legs.length; g++) {
+        var L = legs[g];
+        if (el <= acc) break;
+        var f = Math.min(1, (el - acc) / L.dur);
+        var e = 1 - Math.pow(1 - f, 3), steps = Math.max(12, Math.round(48 * L.dur / 2.4));
+        ctx.beginPath();
+        for (var s = 0; s <= steps; s++) {
+          var u = (s / steps) * e;
+          var q2 = proj(L.at(u), L.lift * Math.sin(Math.PI * u));
+          if (s === 0) ctx.moveTo(q2.x, q2.y); else ctx.lineTo(q2.x, q2.y);
+          if (s > 0) prev = last;
+          last = q2;
+        }
+        ctx.stroke();
+        acc += L.dur;
       }
-      ctx.stroke();
-      if (prev && e > 0.05) {
+      if (prev && last && (Math.abs(last.x - prev.x) + Math.abs(last.y - prev.y)) > 0.01) {
         var ang = Math.atan2(last.y - prev.y, last.x - prev.x), ah = 12 * dpr;
         ctx.fillStyle = '#006A4E';
         ctx.beginPath();
@@ -162,9 +176,13 @@ var SEQ = [
         ctx.lineTo(last.x - Math.cos(ang + 0.45) * ah, last.y - Math.sin(ang + 0.45) * ah);
         ctx.closePath(); ctx.fill();
       }
-      var qd = proj(dhaka), ql = proj(leuven);
+      var qd = proj(dhaka), ql = proj(leuven), qm = proj(munster), qt = proj(tallinn);
       ctx.fillStyle = '#000000';
       ctx.beginPath(); ctx.arc(qd.x, qd.y, 4.5 * dpr, 0, 2 * Math.PI); ctx.fill();
+      [qm, qt].forEach(function (q) {
+        ctx.beginPath(); ctx.arc(q.x, q.y, 4.5 * dpr, 0, 2 * Math.PI);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2 * dpr; ctx.strokeStyle = '#006A4E'; ctx.stroke();
+      });
       ctx.fillStyle = '#006A4E';
       ctx.beginPath(); ctx.arc(ql.x, ql.y, 5.5 * dpr, 0, 2 * Math.PI); ctx.fill();
       if (!reduce) {
@@ -177,7 +195,12 @@ var SEQ = [
       ctx.font = (16 * dpr) + "px 'PT Serif', Georgia, serif";
       ctx.fillStyle = '#000000';
       ctx.fillText('Dhaka', qd.x + 11 * dpr, qd.y + 2 * dpr);
-      ctx.fillStyle = '#006A4E'; ctx.font = 'bold ' + (16 * dpr) + "px 'PT Serif', Georgia, serif";
+      ctx.fillStyle = '#006A4E';
+      ctx.textAlign = 'right';
+      ctx.fillText('Münster', qm.x - 4 * dpr, qm.y + 19 * dpr);
+      ctx.textAlign = 'left';
+      ctx.fillText('Tallinn', qt.x + 11 * dpr, qt.y - 2 * dpr);
+      ctx.font = 'bold ' + (16 * dpr) + "px 'PT Serif', Georgia, serif";
       ctx.textAlign = 'right';
       ctx.fillText('Leuven', ql.x - 13 * dpr, ql.y - 2 * dpr);
       ctx.textAlign = 'left';
